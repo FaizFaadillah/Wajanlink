@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materi – WajanLink</title>
+  <link rel="icon" href="../src/style/tower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../src/style/sky.css">
+</head>
+<body data-root=".." data-back="../index.html" data-page="materi">
+<main class="stage-wrap">
+  <header class="glass">
+    <p class="eyebrow">Materi</p>
+    <h1>Bekal teknisi link nirkabel</h1>
+    <p>Pilih topik, lalu ketuk, geser, dan balik kartunya. Isinya ringkasan bahan bacaan P4.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Topik materi">
+    <button type="button" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="true">Sinyal &amp; dBm</button>
+    <button type="button" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false" tabindex="-1">P2P vs AP</button>
+    <button type="button" role="tab" id="tab-3" aria-controls="pane-3" aria-selected="false" tabindex="-1">Wajanbolic</button>
+    <button type="button" role="tab" id="tab-4" aria-controls="pane-4" aria-selected="false" tabindex="-1">Hotspot &amp; uji</button>
+    <button type="button" role="tab" id="tab-5" aria-controls="pane-5" aria-selected="false" tabindex="-1">Channel</button>
+    <button type="button" role="tab" id="tab-6" aria-controls="pane-6" aria-selected="false" tabindex="-1">Faktor &amp; K3</button>
+  </div>
+
+  <section class="glass" role="tabpanel" id="pane-1" aria-labelledby="tab-1">
+    <div class="grid-auto">
+      <div>
+        <h2>Gelombang radio</h2>
+        <p>WiFi mengirim data lewat <b>gelombang radio</b> di pita <b>2,4 GHz</b> atau <b>5 GHz</b> (1 GHz = satu miliar getaran per detik).</p>
+        <p>Panjang gelombang: <b>λ = c / f</b> = 3 × 10⁸ / 2,4 × 10⁹ = <b>12,5 cm</b>. Wajan 40 cm ≈ tiga kali panjang gelombang, cukup buat jadi reflektor.</p>
+        <div class="say say-note"><b>SSID</b>: nama jaringan WiFi, mis. WAJAN-KEL1.</div>
+        <div class="say say-note"><b>Mode AP</b>: memancarkan sinyal dan menerima sambungan (laptop pemancar).</div>
+        <div class="say say-note"><b>Mode Station</b>: menyambung ke sinyal yang dipancarkan (laptop penerima).</div>
+      </div>
+      <div>
+        <h2>Coba ubah Signal (%)</h2>
+        <p>Windows menampilkan sinyal dalam persen. Perkiraannya: <b>dBm ≈ (Signal ÷ 2) − 100</b>.</p>
+        <label for="pct-range"><b>Signal: <span id="pct-label">80</span>%</b></label>
+        <input class="slider" type="range" id="pct-range" min="10" max="100" step="2" value="80">
+        <div id="learn-gauge"></div>
+        <p class="soft">dBm selalu negatif; makin dekat ke 0 makin kuat. Beda 3 dB ≈ daya 2×, 10 dB = 10×. Di ruang bebas, jarak 2× → sinyal turun ±6 dB.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass" role="tabpanel" id="pane-2" aria-labelledby="tab-2" hidden>
+    <h2>Access point biasa vs Point-to-Point</h2>
+    <p>Ketuk kartu buat membaliknya.</p>
+    <div class="flip-grid" id="flip-p2p"></div>
+  </section>
+
+  <section class="glass" role="tabpanel" id="pane-3" aria-labelledby="tab-3" hidden>
+    <div class="grid-auto">
+      <div>
+        <h2>Bagian-bagian wajanbolic</h2>
+        <p>Ketuk titik jingga di gambar.</p>
+        <svg class="scene-svg" id="pan-map" viewBox="0 0 420 260" role="group" aria-label="Penampang wajanbolic dengan titik informasi">
+          <g class="rays"><path d="M90 10 V106 L210 114 M150 10 V154 L210 114 M270 10 V154 L210 114 M330 10 V106 L210 114" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+          <path d="M60 70 Q210 270 360 70" fill="#e2e9f1" stroke="#56687a" stroke-width="8" stroke-linecap="round"/>
+          <rect x="203" y="100" width="14" height="70" fill="#d1dae5" stroke="#7d8da0"/>
+          <rect x="198" y="102" width="24" height="22" rx="5" fill="#17324b"/><circle cx="210" cy="113" r="4" fill="#ffc75a"/>
+          <rect x="199" y="92" width="22" height="9" rx="3" fill="#f4f4f4" stroke="#7d8da0"/>
+          <path d="M222 113 C300 110 290 230 352 236" fill="none" stroke="#17324b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="180" y1="113" x2="180" y2="170" stroke="#3f9a57" stroke-width="2"/><text x="166" y="146" font-size="14" font-weight="800" fill="#1c7a3d">F</text>
+        </svg>
+        <div class="say say-note" id="spot-say" aria-live="polite">Pilih salah satu titik.</div>
+      </div>
+      <div>
+        <h2>Kalkulator panjang feeder</h2>
+        <p><b>F = D² / (16 × d)</b>. D = diameter bibir wajan, d = kedalaman wajan (cm). F diukur dari titik terdalam wajan ke <b>tengah adapter</b>.</p>
+        <div class="row"><label for="calc-big">D (cm)</label><input class="field tiny" id="calc-big" inputmode="decimal" value="40">
+          <label for="calc-small">d (cm)</label><input class="field tiny" id="calc-small" inputmode="decimal" value="10"></div>
+        <div class="term" id="calc-out" aria-live="polite"></div>
+        <p class="soft">Wajan bukan parabola sempurna. Hasil rumus itu titik awal; habis dirakit, geser adapter ±1–2 cm sambil lihat Signal. Wajan tidak menambah daya, cuma memusatkan arah (gain, dBi).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass" role="tabpanel" id="pane-4" aria-labelledby="tab-4" hidden>
+    <h2>Hotspot, koneksi, dan uji link</h2>
+    <div class="acc">
+      <details open><summary>A. Prasyarat di dua laptop</summary><div class="inner"><ol class="goals">
+        <li>Pasang USB WiFi adapter dan pastikan terdeteksi.</li>
+        <li>Matikan WiFi bawaan: <kbd>Win</kbd> + <kbd>R</kbd>, ketik <code>devmgmt.msc</code>, Network adapters, klik kanan WiFi bawaan, <i>Disable device</i>.</li>
+        <li>Mode daya performa tinggi, baterai penuh, belum nyambung ke WiFi lain.</li></ol></div></details>
+      <details><summary>B. Sisi pemancar (Mobile hotspot)</summary><div class="inner"><ol class="goals">
+        <li>Settings › Network &amp; internet › Mobile hotspot. Share over: Wi-Fi.</li>
+        <li>Edit: SSID unik (mis. WAJAN-KEL1), password minimal 8 karakter, band <b>2.4 GHz</b>, lalu aktifkan.</li>
+        <li><code>ipconfig</code>: catat IPv4 hotspot (biasanya <b>192.168.137.1</b>), ini tujuan ping.</li>
+        <li>Izinkan ping masuk (Command Prompt sebagai Administrator):</li></ol>
+        <pre class="term"><span class="t-cmd">netsh advfirewall firewall add rule name="Izinkan Ping Praktik" protocol=icmpv4:8,any dir=in action=allow</span>
+REM habis praktik:
+<span class="t-cmd">netsh advfirewall firewall delete rule name="Izinkan Ping Praktik"</span></pre></div></details>
+      <details><summary>C. Sisi penerima (station)</summary><div class="inner"><ol class="goals">
+        <li>Pilih SSID kelompok, Connect, masukkan password.</li>
+        <li>Status "Connected, no internet" itu <b>normal</b>: memang tidak ada internet di balik hotspot.</li>
+        <li><code>ipconfig</code>: IP 192.168.137.x dari DHCP, gateway = IP pemancar.</li>
+        <li>Uji awal: <code>ping 192.168.137.1</code>. Ada Reply = koneksi dasar berhasil.</li></ol></div></details>
+      <details><summary>D. Uji sinyal dan pengukuran</summary><div class="inner">
+        <p>Ambil data <b>tanpa wajan</b> dulu (10 m dan 30 m) sebagai pembanding, lalu <b>dengan wajan</b> di 10 m, 30 m (dan 50 m). Wajan sejajar tinggi ±1,2–1,5 m, bibir saling berhadapan.</p>
+        <pre class="term">C:\&gt; <span class="t-cmd">netsh wlan show interfaces</span>   (catat SSID, Channel, Receive/Transmit rate, Signal)
+C:\&gt; <span class="t-cmd">ipconfig</span>
+C:\&gt; <span class="t-cmd">ping 192.168.137.1 -n 20</span>     (catat rata-rata ms dan Lost %)</pre>
+        <p>Link berhasil kalau ping Reply dengan loss idealnya 0% (paling banyak 5%). Wajan terbukti membantu kalau di jarak yang sama Signal-nya lebih tinggi. Hasil yang tidak sesuai harapan tetap dicatat apa adanya.</p></div></details>
+    </div>
+  </section>
+
+  <section class="glass" role="tabpanel" id="pane-5" aria-labelledby="tab-5" hidden>
+    <h2>Channel di pita 2,4 GHz</h2>
+    <p>Channel 1–13 cuma berjarak 5 MHz, padahal lebarnya ±20 MHz, jadi channel yang berdekatan <b>tumpang tindih</b>. Ketuk satu channel buat lihat siapa saja yang tabrakan.</p>
+    <div class="row" id="ch-row" role="group" aria-label="Pilih channel"></div>
+    <div class="say say-note" id="ch-say" aria-live="polite">Tiga channel yang tidak saling tumpang tindih: <b>1, 6, dan 11</b>.</div>
+    <div class="scroll-x" style="margin-top:12px"><table class="grid-table">
+      <thead><tr><th></th><th>2,4 GHz</th><th>5 GHz</th></tr></thead>
+      <tbody><tr><td>Jangkauan &amp; tembus dinding</td><td>lebih jauh, lebih tembus</td><td>lebih pendek</td></tr>
+      <tr><td>Kecepatan</td><td>lebih rendah</td><td>lebih tinggi</td></tr>
+      <tr><td>Channel tidak tumpang tindih</td><td>cuma 3 (1, 6, 11)</td><td>jauh lebih banyak</td></tr>
+      <tr><td>Gangguan</td><td>padat (WiFi, Bluetooth, microwave)</td><td>lebih lega</td></tr>
+      <tr><td>Dukungan adapter murah</td><td>hampir semua</td><td>tidak semua</td></tr></tbody></table></div>
+  </section>
+
+  <section class="glass" role="tabpanel" id="pane-6" aria-labelledby="tab-6" hidden>
+    <div class="grid-auto">
+      <div>
+        <h2>Faktor kualitas link</h2>
+        <div class="acc" id="factor-list"></div>
+      </div>
+      <div>
+        <h2>Keselamatan kerja (K3)</h2>
+        <p>Ketuk kartu buat baca aturannya.</p>
+        <div class="flip-grid" id="flip-safety"></div>
+      </div>
+    </div>
+  </section>
+  <div class="row row-center"><a class="pill pill-go" href="peta.html">Siap, ke peta level</a></div>
+</main>
+<script src="../src/logic/data.js"></script>
+<script src="../src/logic/core.js"></script>
+<script src="../src/logic/learn.js"></script>
+</body>
+</html>

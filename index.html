@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WajanLink – link wireless Point-to-Point</title>
+  <meta name="description" content="Media interaktif Pertemuan 4 XI TKJ: wajanbolic dan link wireless Point-to-Point.">
+  <link rel="icon" href="src/style/tower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/style/sky.css">
+</head>
+<body data-root="." data-page="index">
+  <div class="splash" id="splash" role="dialog" aria-label="Layar pembuka">
+    <div>
+      <div class="splash-rings"><span></span><span></span><span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6 7 22M12 6l5 16M8.5 16h7M9.8 11.5h4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="5" r="2" fill="currentColor"/></svg>
+      </div>
+      <h2 id="splash-title">WajanLink</h2>
+      <p id="splash-line">nyari sinyal…</p>
+      <p style="font-size:.9rem;opacity:.85">ketuk di mana saja</p>
+    </div>
+  </div>
+
+  <main class="hero-scene">
+    <svg class="hero-art" viewBox="0 0 720 260" role="img" aria-label="Dua tiang antena wajanbolic saling berhadapan, gelombang sinyal di antaranya">
+      <g stroke="#2c3e50" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M86 250 110 100 134 250M94 210h32M101 165h18M106 130h8"/>
+        <path d="M586 250 610 100 634 250M594 210h32M601 165h18M606 130h8"/>
+      </g>
+      <g class="tappable" id="dish-left" tabindex="0" role="button" aria-label="Wajan pemancar, ketuk untuk kirim paket ping">
+        <path d="M124 56 Q88 100 124 144" fill="#f4f7fa" stroke="#56687a" stroke-width="6" stroke-linecap="round"/>
+        <rect x="124" y="96" width="26" height="8" rx="3" fill="#d1dae5"/><rect x="146" y="91" width="12" height="18" rx="4" fill="#17324b"/>
+        <circle cx="152" cy="100" r="3" fill="#ffc75a" class="blink"/>
+      </g>
+      <g class="tappable" id="dish-right" tabindex="0" role="button" aria-label="Wajan penerima, ketuk untuk kirim balasan">
+        <path d="M596 56 Q632 100 596 144" fill="#f4f7fa" stroke="#56687a" stroke-width="6" stroke-linecap="round"/>
+        <rect x="570" y="96" width="26" height="8" rx="3" fill="#d1dae5"/><rect x="562" y="91" width="12" height="18" rx="4" fill="#17324b"/>
+        <circle cx="568" cy="100" r="3" fill="#3f9a57" class="blink"/>
+      </g>
+      <g class="rays" pointer-events="none"><path d="M162 100 H560" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>
+      <g class="wave-line" fill="none" stroke="#fff" stroke-width="3" pointer-events="none">
+        <circle cx="160" cy="100" r="24"/><circle cx="160" cy="100" r="24"/><circle cx="160" cy="100" r="24"/>
+      </g>
+      <g class="packet" id="ping"><rect x="160" y="78" width="40" height="20" rx="10" fill="#e2631f"/><text x="180" y="92" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">ping</text></g>
+      <g class="packet" id="reply"><rect x="160" y="104" width="44" height="20" rx="10" fill="#3f9a57"/><text x="182" y="118" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">reply</text></g>
+    </svg>
+    <h1>WajanLink</h1>
+    <p class="lead">Bangun link wireless Point-to-Point pakai antena wajanbolic. Ketuk wajannya buat kirim paket!</p>
+    <div class="glass slim" id="hello" style="max-width:560px;width:100%"></div>
+    <nav class="home-actions" aria-label="Menu utama">
+      <a class="pill pill-go" href="scene/peta.html" id="start">Mulai</a>
+      <a class="pill pill-ghost" href="scene/petunjuk.html">Petunjuk</a>
+      <a class="pill pill-ghost" href="scene/materi.html">Materi</a>
+      <a class="pill pill-ghost" href="scene/pengaturan.html">Pengaturan</a>
+      <a class="pill pill-ghost" href="scene/tentang.html">Tentang</a>
+    </nav>
+  </main>
+  <script src="src/logic/data.js"></script>
+  <script src="src/logic/core.js"></script>
+  <script src="src/logic/home.js"></script>
+</body>
+</html>
